@@ -64,6 +64,12 @@
       "sha256": "62cfc7a1c7eb8d83cf9b2ac51cfa69f25964c765070d3899bcb0a46e9d46f100",
       "executable": false
     },
+    "scripts/basic/.gitignore": {
+      "path": "scripts/basic/.gitignore",
+      "upstream_sha256": "1c490b095a8d8e1c2ddabefd8fb6d1a15ac2ac64d783beb7065cfc3bd87ea792",
+      "sha256": "1c490b095a8d8e1c2ddabefd8fb6d1a15ac2ac64d783beb7065cfc3bd87ea792",
+      "executable": false
+    },
     "scripts/basic/Makefile": {
       "path": "scripts/basic/Makefile",
       "upstream_sha256": "c246f266cacc723eba76ee78c6a091d864be7c0f9c80a0c8f63fb1033d675eb3",
