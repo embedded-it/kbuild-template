@@ -1,0 +1,440 @@
+{
+  "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
+  "revision": "b8aedefa151e1ed1e9bfae116f751307173fa179",
+  "description": "7.4-rc7 development snapshot",
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": {
+    "COPYING": {
+      "path": "kbuild/licenses/COPYING",
+      "upstream_sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
+      "sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
+      "executable": false
+    },
+    "LICENSES/preferred/GPL-2.0": {
+      "path": "kbuild/licenses/GPL-2.0",
+      "upstream_sha256": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa",
+      "sha256": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa",
+      "executable": false
+    },
+    "scripts/Kbuild.include": {
+      "path": "scripts/Kbuild.include",
+      "upstream_sha256": "1953e3cb531ea8d93dfd0de7779e89dd4243f550e070d99356887e0121a70de9",
+      "sha256": "1953e3cb531ea8d93dfd0de7779e89dd4243f550e070d99356887e0121a70de9",
+      "executable": false
+    },
+    "scripts/Makefile.build": {
+      "path": "scripts/Makefile.build",
+      "upstream_sha256": "2ebce039a268156c91ebb28be376561f790c9261b70cf96821296cd5d8a4270d",
+      "sha256": "2ebce039a268156c91ebb28be376561f790c9261b70cf96821296cd5d8a4270d",
+      "executable": false
+    },
+    "scripts/Makefile.clang": {
+      "path": "scripts/Makefile.clang",
+      "upstream_sha256": "c385b73ad4c36348bf4a7cd8ddc0f6afb88e4804579f8d5f3f18de0f1fa2c8d7",
+      "sha256": "c385b73ad4c36348bf4a7cd8ddc0f6afb88e4804579f8d5f3f18de0f1fa2c8d7",
+      "executable": false
+    },
+    "scripts/Makefile.clean": {
+      "path": "scripts/Makefile.clean",
+      "upstream_sha256": "385225abf868f3075f8f814ea242704adabae1125e28256fae3b019537696591",
+      "sha256": "385225abf868f3075f8f814ea242704adabae1125e28256fae3b019537696591",
+      "executable": false
+    },
+    "scripts/Makefile.compiler": {
+      "path": "scripts/Makefile.compiler",
+      "upstream_sha256": "3de828ba8ace97964d3b6ceec8a98d570c6a1c5738d52344199a78add66e01be",
+      "sha256": "3de828ba8ace97964d3b6ceec8a98d570c6a1c5738d52344199a78add66e01be",
+      "executable": false
+    },
+    "scripts/Makefile.host": {
+      "path": "scripts/Makefile.host",
+      "upstream_sha256": "d4219009850204dce60b27baf3b483c0bcdd7c5c999c0ebc6972f5580f3dbabc",
+      "sha256": "d4219009850204dce60b27baf3b483c0bcdd7c5c999c0ebc6972f5580f3dbabc",
+      "executable": false
+    },
+    "scripts/Makefile.lib": {
+      "path": "scripts/Makefile.lib",
+      "upstream_sha256": "2a44854f8a3b0dbab72b409bd03621b6e3f7fb3f6066af03f7ff56262c3f88e6",
+      "sha256": "2a44854f8a3b0dbab72b409bd03621b6e3f7fb3f6066af03f7ff56262c3f88e6",
+      "executable": false
+    },
+    "scripts/Makefile.userprogs": {
+      "path": "scripts/Makefile.userprogs",
+      "upstream_sha256": "62cfc7a1c7eb8d83cf9b2ac51cfa69f25964c765070d3899bcb0a46e9d46f100",
+      "sha256": "62cfc7a1c7eb8d83cf9b2ac51cfa69f25964c765070d3899bcb0a46e9d46f100",
+      "executable": false
+    },
+    "scripts/basic/Makefile": {
+      "path": "scripts/basic/Makefile",
+      "upstream_sha256": "c246f266cacc723eba76ee78c6a091d864be7c0f9c80a0c8f63fb1033d675eb3",
+      "sha256": "c246f266cacc723eba76ee78c6a091d864be7c0f9c80a0c8f63fb1033d675eb3",
+      "executable": false
+    },
+    "scripts/basic/fixdep.c": {
+      "path": "scripts/basic/fixdep.c",
+      "upstream_sha256": "16634c3444a92b85f7993c8c631ed8c5974b1f6981544f0085e25529cdfbbfb2",
+      "sha256": "16634c3444a92b85f7993c8c631ed8c5974b1f6981544f0085e25529cdfbbfb2",
+      "executable": false
+    },
+    "scripts/include/array_size.h": {
+      "path": "scripts/include/array_size.h",
+      "upstream_sha256": "90ea8c7000afb1f9ad8504dcc24c1ddcd3c08239787248b617fc632ed3577ce4",
+      "sha256": "90ea8c7000afb1f9ad8504dcc24c1ddcd3c08239787248b617fc632ed3577ce4",
+      "executable": false
+    },
+    "scripts/include/hash.h": {
+      "path": "scripts/include/hash.h",
+      "upstream_sha256": "036b553056d9b4728a27658ecdd33e23cd5174bf07b8cbb79a4a91a66c7fda60",
+      "sha256": "036b553056d9b4728a27658ecdd33e23cd5174bf07b8cbb79a4a91a66c7fda60",
+      "executable": false
+    },
+    "scripts/include/hashtable.h": {
+      "path": "scripts/include/hashtable.h",
+      "upstream_sha256": "3f3b31f8490d515f62c7a65b69145f39aeae4f3cf7963267f6d697ffd08aa377",
+      "sha256": "3f3b31f8490d515f62c7a65b69145f39aeae4f3cf7963267f6d697ffd08aa377",
+      "executable": false
+    },
+    "scripts/include/list.h": {
+      "path": "scripts/include/list.h",
+      "upstream_sha256": "962c98d2e9cb30f559e4e53a450bacf073cf16f7e250f09073c5a3a3fd4f4f69",
+      "sha256": "962c98d2e9cb30f559e4e53a450bacf073cf16f7e250f09073c5a3a3fd4f4f69",
+      "executable": false
+    },
+    "scripts/include/list_types.h": {
+      "path": "scripts/include/list_types.h",
+      "upstream_sha256": "36df90fe1e5b16bff75afbbe2b0018f21eaeca9fe67f95e054cf645f28071356",
+      "sha256": "36df90fe1e5b16bff75afbbe2b0018f21eaeca9fe67f95e054cf645f28071356",
+      "executable": false
+    },
+    "scripts/include/xalloc.h": {
+      "path": "scripts/include/xalloc.h",
+      "upstream_sha256": "c69a8c5116bd0aac41088990401ddcfaffc1b28fe7d649117b7452b8fb5af7fa",
+      "sha256": "c69a8c5116bd0aac41088990401ddcfaffc1b28fe7d649117b7452b8fb5af7fa",
+      "executable": false
+    },
+    "scripts/kconfig/.gitignore": {
+      "path": "scripts/kconfig/.gitignore",
+      "upstream_sha256": "cf7b2c8ac89b85b8a02a15d19aaaff2b63f87a6d78c8ff5ce9f0260fe439a7dd",
+      "sha256": "cf7b2c8ac89b85b8a02a15d19aaaff2b63f87a6d78c8ff5ce9f0260fe439a7dd",
+      "executable": false
+    },
+    "scripts/kconfig/Makefile": {
+      "path": "scripts/kconfig/Makefile",
+      "upstream_sha256": "d43aaa5e76a1eb4fb186f6dc0f48920183893979d809d234330258eefcb6442c",
+      "sha256": "d43aaa5e76a1eb4fb186f6dc0f48920183893979d809d234330258eefcb6442c",
+      "executable": false
+    },
+    "scripts/kconfig/conf.c": {
+      "path": "scripts/kconfig/conf.c",
+      "upstream_sha256": "a67da5843ad66f53480a57b60b486744c59ae200e27e9bcb5c026ca0371bc19f",
+      "sha256": "a67da5843ad66f53480a57b60b486744c59ae200e27e9bcb5c026ca0371bc19f",
+      "executable": false
+    },
+    "scripts/kconfig/confdata.c": {
+      "path": "scripts/kconfig/confdata.c",
+      "upstream_sha256": "d9369d55fe0237f11d8bdd54269c817143a6bb349e93756d98ea4133e081236f",
+      "sha256": "d9369d55fe0237f11d8bdd54269c817143a6bb349e93756d98ea4133e081236f",
+      "executable": false
+    },
+    "scripts/kconfig/expr.c": {
+      "path": "scripts/kconfig/expr.c",
+      "upstream_sha256": "779bde1aa07b2aceb3d9e0026fedc4822ca30e4abcf6fe320a6ddaa8e8c95e05",
+      "sha256": "779bde1aa07b2aceb3d9e0026fedc4822ca30e4abcf6fe320a6ddaa8e8c95e05",
+      "executable": false
+    },
+    "scripts/kconfig/expr.h": {
+      "path": "scripts/kconfig/expr.h",
+      "upstream_sha256": "5919309ff64bd934b281748f0afa98a8d28ac462d4027ae5bf1b0a073ccc8cd6",
+      "sha256": "5919309ff64bd934b281748f0afa98a8d28ac462d4027ae5bf1b0a073ccc8cd6",
+      "executable": false
+    },
+    "scripts/kconfig/gconf-cfg.sh": {
+      "path": "scripts/kconfig/gconf-cfg.sh",
+      "upstream_sha256": "080339e0f10d0fed364ee6045f218b90fbed67fcd7c2fc53e2f88d2e29697192",
+      "sha256": "080339e0f10d0fed364ee6045f218b90fbed67fcd7c2fc53e2f88d2e29697192",
+      "executable": true
+    },
+    "scripts/kconfig/gconf.c": {
+      "path": "scripts/kconfig/gconf.c",
+      "upstream_sha256": "4884ba62c7b5ee011b886473c12db094279d61402a90851f20306143152240f7",
+      "sha256": "4884ba62c7b5ee011b886473c12db094279d61402a90851f20306143152240f7",
+      "executable": false
+    },
+    "scripts/kconfig/gconf.ui": {
+      "path": "scripts/kconfig/gconf.ui",
+      "upstream_sha256": "ccb10be947b636701f568a65b31bfa201ad9bb2e7f1cb28a589d77de719d5d48",
+      "sha256": "ccb10be947b636701f568a65b31bfa201ad9bb2e7f1cb28a589d77de719d5d48",
+      "executable": false
+    },
+    "scripts/kconfig/icons/back.xpm": {
+      "path": "scripts/kconfig/icons/back.xpm",
+      "upstream_sha256": "e2be85e0af5809a7cfe015a680f98451dc31de6ecd0b3fd6cc60dfd22590500c",
+      "sha256": "e2be85e0af5809a7cfe015a680f98451dc31de6ecd0b3fd6cc60dfd22590500c",
+      "executable": false
+    },
+    "scripts/kconfig/icons/choice_no.xpm": {
+      "path": "scripts/kconfig/icons/choice_no.xpm",
+      "upstream_sha256": "e0b6be03cc47d783d27bb125defe93f3522f95d0efddb6299ffbc929ddfc2437",
+      "sha256": "e0b6be03cc47d783d27bb125defe93f3522f95d0efddb6299ffbc929ddfc2437",
+      "executable": false
+    },
+    "scripts/kconfig/icons/choice_yes.xpm": {
+      "path": "scripts/kconfig/icons/choice_yes.xpm",
+      "upstream_sha256": "9cccf11b4e03a8702e8a7041db1d786b30303cb2ad911a6c80026e430344d2d5",
+      "sha256": "9cccf11b4e03a8702e8a7041db1d786b30303cb2ad911a6c80026e430344d2d5",
+      "executable": false
+    },
+    "scripts/kconfig/icons/load.xpm": {
+      "path": "scripts/kconfig/icons/load.xpm",
+      "upstream_sha256": "b1b6bf1e8496b12b9cd5a7c858ddd6cf7bdebcdc6d15d259eabd05f4367fb4e2",
+      "sha256": "b1b6bf1e8496b12b9cd5a7c858ddd6cf7bdebcdc6d15d259eabd05f4367fb4e2",
+      "executable": false
+    },
+    "scripts/kconfig/icons/menu.xpm": {
+      "path": "scripts/kconfig/icons/menu.xpm",
+      "upstream_sha256": "d496aa3fc55508f0b172fc4c34298a841644cff0fce455c226395a993352d90e",
+      "sha256": "d496aa3fc55508f0b172fc4c34298a841644cff0fce455c226395a993352d90e",
+      "executable": false
+    },
+    "scripts/kconfig/icons/menuback.xpm": {
+      "path": "scripts/kconfig/icons/menuback.xpm",
+      "upstream_sha256": "2652c9e13c9a8dda84bfe4db7cbbd9d9eeaf737ee8f49f4c34fd5ad9a8169c04",
+      "sha256": "2652c9e13c9a8dda84bfe4db7cbbd9d9eeaf737ee8f49f4c34fd5ad9a8169c04",
+      "executable": false
+    },
+    "scripts/kconfig/icons/save.xpm": {
+      "path": "scripts/kconfig/icons/save.xpm",
+      "upstream_sha256": "68041300cd11d014f1df18e103b7c6d78e43135f3138512a20398c3e8569bd60",
+      "sha256": "68041300cd11d014f1df18e103b7c6d78e43135f3138512a20398c3e8569bd60",
+      "executable": false
+    },
+    "scripts/kconfig/icons/single_view.xpm": {
+      "path": "scripts/kconfig/icons/single_view.xpm",
+      "upstream_sha256": "5df44f4470c2914551c8233af3239171786498e5ddb66b9bc1954520b9398540",
+      "sha256": "5df44f4470c2914551c8233af3239171786498e5ddb66b9bc1954520b9398540",
+      "executable": false
+    },
+    "scripts/kconfig/icons/split_view.xpm": {
+      "path": "scripts/kconfig/icons/split_view.xpm",
+      "upstream_sha256": "55721f31549d4619b92cf7fad31da0b97a52f7e7b4f7e49b86d7f6a5eade1958",
+      "sha256": "55721f31549d4619b92cf7fad31da0b97a52f7e7b4f7e49b86d7f6a5eade1958",
+      "executable": false
+    },
+    "scripts/kconfig/icons/symbol_mod.xpm": {
+      "path": "scripts/kconfig/icons/symbol_mod.xpm",
+      "upstream_sha256": "b36cecf481399141a0cfc30212ab18715046b161f888da2c829c2167a160d30c",
+      "sha256": "b36cecf481399141a0cfc30212ab18715046b161f888da2c829c2167a160d30c",
+      "executable": false
+    },
+    "scripts/kconfig/icons/symbol_no.xpm": {
+      "path": "scripts/kconfig/icons/symbol_no.xpm",
+      "upstream_sha256": "dd9174afc8ffda59d3cde22bf0bab9e78e7de4ec82120f98c1fd74891687f21e",
+      "sha256": "dd9174afc8ffda59d3cde22bf0bab9e78e7de4ec82120f98c1fd74891687f21e",
+      "executable": false
+    },
+    "scripts/kconfig/icons/symbol_yes.xpm": {
+      "path": "scripts/kconfig/icons/symbol_yes.xpm",
+      "upstream_sha256": "89586e0d9fbf704e9b6afab54c48d3b60411ac1688a485300d797387175b1da3",
+      "sha256": "89586e0d9fbf704e9b6afab54c48d3b60411ac1688a485300d797387175b1da3",
+      "executable": false
+    },
+    "scripts/kconfig/icons/tree_view.xpm": {
+      "path": "scripts/kconfig/icons/tree_view.xpm",
+      "upstream_sha256": "286164c806cfb332f7204adeb5ee1f645163e0bc10495c0df60968145a3446a3",
+      "sha256": "286164c806cfb332f7204adeb5ee1f645163e0bc10495c0df60968145a3446a3",
+      "executable": false
+    },
+    "scripts/kconfig/internal.h": {
+      "path": "scripts/kconfig/internal.h",
+      "upstream_sha256": "cadb1a49e558de332aef828b9f3e315d5e2f75c4da61e0321655c3b8ecaa29ff",
+      "sha256": "cadb1a49e558de332aef828b9f3e315d5e2f75c4da61e0321655c3b8ecaa29ff",
+      "executable": false
+    },
+    "scripts/kconfig/kconfig-sym-check.pl": {
+      "path": "scripts/kconfig/kconfig-sym-check.pl",
+      "upstream_sha256": "8e6a8656d9dcf0ab640caa1bd9aeb2ff8ca46855eb7b6b12b85eeaceefea107d",
+      "sha256": "8e6a8656d9dcf0ab640caa1bd9aeb2ff8ca46855eb7b6b12b85eeaceefea107d",
+      "executable": true
+    },
+    "scripts/kconfig/lexer.l": {
+      "path": "scripts/kconfig/lexer.l",
+      "upstream_sha256": "844067dc4d648d50f3d2c81af2222961c0e4777a84910adc8cd6217b9d736333",
+      "sha256": "844067dc4d648d50f3d2c81af2222961c0e4777a84910adc8cd6217b9d736333",
+      "executable": false
+    },
+    "scripts/kconfig/lkc.h": {
+      "path": "scripts/kconfig/lkc.h",
+      "upstream_sha256": "28b8f051b6ba390603fa1e002c16afa04fc3e73ed55d6e03e9836906b661951d",
+      "sha256": "28b8f051b6ba390603fa1e002c16afa04fc3e73ed55d6e03e9836906b661951d",
+      "executable": false
+    },
+    "scripts/kconfig/lkc_proto.h": {
+      "path": "scripts/kconfig/lkc_proto.h",
+      "upstream_sha256": "540befa38c34c84a2c8a23aa302fff6797f78671bf58fc7b1f6f1472f88b0923",
+      "sha256": "540befa38c34c84a2c8a23aa302fff6797f78671bf58fc7b1f6f1472f88b0923",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/BIG.FAT.WARNING": {
+      "path": "scripts/kconfig/lxdialog/BIG.FAT.WARNING",
+      "upstream_sha256": "73ad660058cb21d83c3d9c12e40d5734dd6cb2b8369ce6200378e08ac11ea3f7",
+      "sha256": "73ad660058cb21d83c3d9c12e40d5734dd6cb2b8369ce6200378e08ac11ea3f7",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/checklist.c": {
+      "path": "scripts/kconfig/lxdialog/checklist.c",
+      "upstream_sha256": "a5fa74b3ccbbfe9e922f1826159df05a1cd1cc0530bfe2a952fb217b980339be",
+      "sha256": "a5fa74b3ccbbfe9e922f1826159df05a1cd1cc0530bfe2a952fb217b980339be",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/dialog.h": {
+      "path": "scripts/kconfig/lxdialog/dialog.h",
+      "upstream_sha256": "39813ccd980e42dc910b8070294d65ef38b76326ee229bcd2563d75028263337",
+      "sha256": "39813ccd980e42dc910b8070294d65ef38b76326ee229bcd2563d75028263337",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/inputbox.c": {
+      "path": "scripts/kconfig/lxdialog/inputbox.c",
+      "upstream_sha256": "b5d32eec2b7067d44c943424d1da04caa722fe1b5e671bf663ab70f11e7cc9b4",
+      "sha256": "b5d32eec2b7067d44c943424d1da04caa722fe1b5e671bf663ab70f11e7cc9b4",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/menubox.c": {
+      "path": "scripts/kconfig/lxdialog/menubox.c",
+      "upstream_sha256": "04d3f716175673de86327a3b525e898961112f0c6abd7cee0efd0f4ee8bf89b8",
+      "sha256": "04d3f716175673de86327a3b525e898961112f0c6abd7cee0efd0f4ee8bf89b8",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/textbox.c": {
+      "path": "scripts/kconfig/lxdialog/textbox.c",
+      "upstream_sha256": "78e25781a3868c630460684fcd912ab581e492f13f7341288fe253e052ca5e8c",
+      "sha256": "78e25781a3868c630460684fcd912ab581e492f13f7341288fe253e052ca5e8c",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/util.c": {
+      "path": "scripts/kconfig/lxdialog/util.c",
+      "upstream_sha256": "10ecdd901d3b59b35725163a972202f1f599920669e18201f6b9766b95db3188",
+      "sha256": "10ecdd901d3b59b35725163a972202f1f599920669e18201f6b9766b95db3188",
+      "executable": false
+    },
+    "scripts/kconfig/lxdialog/yesno.c": {
+      "path": "scripts/kconfig/lxdialog/yesno.c",
+      "upstream_sha256": "4da4dec3cc1ee87b839ce3612c57e47976a658b3144d8b087b1e2621d5991134",
+      "sha256": "4da4dec3cc1ee87b839ce3612c57e47976a658b3144d8b087b1e2621d5991134",
+      "executable": false
+    },
+    "scripts/kconfig/mconf-cfg.sh": {
+      "path": "scripts/kconfig/mconf-cfg.sh",
+      "upstream_sha256": "3a05180e35f6e60174bde4d91986964571d920b18c75029e097811aa1baf61c1",
+      "sha256": "3a05180e35f6e60174bde4d91986964571d920b18c75029e097811aa1baf61c1",
+      "executable": true
+    },
+    "scripts/kconfig/mconf.c": {
+      "path": "scripts/kconfig/mconf.c",
+      "upstream_sha256": "21aa06ac1dcc11c2662c4dfc8db753ae514ff940510acbad7e3b097ff2b51b02",
+      "sha256": "21aa06ac1dcc11c2662c4dfc8db753ae514ff940510acbad7e3b097ff2b51b02",
+      "executable": false
+    },
+    "scripts/kconfig/menu.c": {
+      "path": "scripts/kconfig/menu.c",
+      "upstream_sha256": "1219bdb9f95422ad5eef873cea9230feebc9a9f7ef9b95b49ad6dc66072f1733",
+      "sha256": "1219bdb9f95422ad5eef873cea9230feebc9a9f7ef9b95b49ad6dc66072f1733",
+      "executable": false
+    },
+    "scripts/kconfig/merge_config.sh": {
+      "path": "scripts/kconfig/merge_config.sh",
+      "upstream_sha256": "11e0c1107ec72b9778adc5a52a900c9f1cfb722adbf1e618b23676abb8c3ee87",
+      "sha256": "11e0c1107ec72b9778adc5a52a900c9f1cfb722adbf1e618b23676abb8c3ee87",
+      "executable": true
+    },
+    "scripts/kconfig/mnconf-common.c": {
+      "path": "scripts/kconfig/mnconf-common.c",
+      "upstream_sha256": "0681901f2ccf1188d624407e0321952bff15989f34b6a583ba2fdee6128989a5",
+      "sha256": "0681901f2ccf1188d624407e0321952bff15989f34b6a583ba2fdee6128989a5",
+      "executable": false
+    },
+    "scripts/kconfig/mnconf-common.h": {
+      "path": "scripts/kconfig/mnconf-common.h",
+      "upstream_sha256": "8f24b6108b76594bfb50079623885e1e2ab12183fc182a28f6de4c6a8c861d06",
+      "sha256": "8f24b6108b76594bfb50079623885e1e2ab12183fc182a28f6de4c6a8c861d06",
+      "executable": false
+    },
+    "scripts/kconfig/nconf-cfg.sh": {
+      "path": "scripts/kconfig/nconf-cfg.sh",
+      "upstream_sha256": "e0f4b29605e09cee76cbf50f0742a9b80f4d6d15c5dd0c74470f8a507b6b1377",
+      "sha256": "e0f4b29605e09cee76cbf50f0742a9b80f4d6d15c5dd0c74470f8a507b6b1377",
+      "executable": true
+    },
+    "scripts/kconfig/nconf.c": {
+      "path": "scripts/kconfig/nconf.c",
+      "upstream_sha256": "5909d0b33302c484e6347f521fd940370b15b9f85659749b855c7a9b551f4bb1",
+      "sha256": "5909d0b33302c484e6347f521fd940370b15b9f85659749b855c7a9b551f4bb1",
+      "executable": false
+    },
+    "scripts/kconfig/nconf.gui.c": {
+      "path": "scripts/kconfig/nconf.gui.c",
+      "upstream_sha256": "45e71b4f9187a3f525e443a16258d2502ecb7331242cf9cb19ea3a215bbe3d99",
+      "sha256": "45e71b4f9187a3f525e443a16258d2502ecb7331242cf9cb19ea3a215bbe3d99",
+      "executable": false
+    },
+    "scripts/kconfig/nconf.h": {
+      "path": "scripts/kconfig/nconf.h",
+      "upstream_sha256": "6ae827d0fc52d9419be83159a3e82be1a246bdae7ebd563d0137cf3b6810ff75",
+      "sha256": "6ae827d0fc52d9419be83159a3e82be1a246bdae7ebd563d0137cf3b6810ff75",
+      "executable": false
+    },
+    "scripts/kconfig/parser.y": {
+      "path": "scripts/kconfig/parser.y",
+      "upstream_sha256": "7302c631f8762f01014af59b060c4217a8d4fde71da186e3d56f2d0df07f0e25",
+      "sha256": "7302c631f8762f01014af59b060c4217a8d4fde71da186e3d56f2d0df07f0e25",
+      "executable": false
+    },
+    "scripts/kconfig/preprocess.c": {
+      "path": "scripts/kconfig/preprocess.c",
+      "upstream_sha256": "93c62d8634e3d30d71ae5092a6e49212c980837789693643f15434e74717104e",
+      "sha256": "93c62d8634e3d30d71ae5092a6e49212c980837789693643f15434e74717104e",
+      "executable": false
+    },
+    "scripts/kconfig/preprocess.h": {
+      "path": "scripts/kconfig/preprocess.h",
+      "upstream_sha256": "f7e9581e1d92804acadca02ffdbd298e681cb4d1fb1e04bacb59e0e2a7fe6f9b",
+      "sha256": "f7e9581e1d92804acadca02ffdbd298e681cb4d1fb1e04bacb59e0e2a7fe6f9b",
+      "executable": false
+    },
+    "scripts/kconfig/qconf-cfg.sh": {
+      "path": "scripts/kconfig/qconf-cfg.sh",
+      "upstream_sha256": "6539bec5d083f88af344d5af5f2f8cd2c63a497ef9fb7542b0049d43fef30a54",
+      "sha256": "6539bec5d083f88af344d5af5f2f8cd2c63a497ef9fb7542b0049d43fef30a54",
+      "executable": true
+    },
+    "scripts/kconfig/qconf.cc": {
+      "path": "scripts/kconfig/qconf.cc",
+      "upstream_sha256": "9f15964d6115625861db2ac7e847dabc83204c3d6026c7c9a4939dc490aedaaf",
+      "sha256": "9f15964d6115625861db2ac7e847dabc83204c3d6026c7c9a4939dc490aedaaf",
+      "executable": false
+    },
+    "scripts/kconfig/qconf.h": {
+      "path": "scripts/kconfig/qconf.h",
+      "upstream_sha256": "6e27491eb0137428a29c60324f288dcb7feab7466863bf2f23d1df447663db61",
+      "sha256": "6e27491eb0137428a29c60324f288dcb7feab7466863bf2f23d1df447663db61",
+      "executable": false
+    },
+    "scripts/kconfig/streamline_config.pl": {
+      "path": "scripts/kconfig/streamline_config.pl",
+      "upstream_sha256": "cdb83f300e3a8716df19778d94bc9a7e062e4d106acf277a9419582af901a6d4",
+      "sha256": "cdb83f300e3a8716df19778d94bc9a7e062e4d106acf277a9419582af901a6d4",
+      "executable": true
+    },
+    "scripts/kconfig/symbol.c": {
+      "path": "scripts/kconfig/symbol.c",
+      "upstream_sha256": "aa365dc2ad54e27c1fb6c850e7acc9ab4dfcef3618a234cbe352f2dba205d95c",
+      "sha256": "aa365dc2ad54e27c1fb6c850e7acc9ab4dfcef3618a234cbe352f2dba205d95c",
+      "executable": false
+    },
+    "scripts/kconfig/util.c": {
+      "path": "scripts/kconfig/util.c",
+      "upstream_sha256": "4d840998f0d4768e0ddd9834d607a5d6aecd1413010cec57f91ff324b4c62138",
+      "sha256": "4d840998f0d4768e0ddd9834d607a5d6aecd1413010cec57f91ff324b4c62138",
+      "executable": false
+    }
+  }
+}
