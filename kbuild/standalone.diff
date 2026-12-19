@@ -1,0 +1,195 @@
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -168,7 +168,6 @@
+ 			$(KBUILD_AFLAGS_KERNEL) $(AFLAGS_KERNEL) $(modfile_flags))
+ 
+ c_flags        = -Wp,-MMD,$(depfile) $(NOSTDINC_FLAGS) $(LINUXINCLUDE)     \
+-		 -include $(srctree)/include/linux/compiler_types.h       \
+ 		 $(_c_flags) $(modkern_cflags)                           \
+ 		 $(basename_flags) $(modname_flags)
+ 
+--- a/scripts/kconfig/Makefile
++++ b/scripts/kconfig/Makefile
+@@ -1,165 +1,32 @@
+ # SPDX-License-Identifier: GPL-2.0
+-# ===========================================================================
+-# Kernel configuration targets
+-# These targets are used from top-level makefile
+-
+-ifdef KBUILD_KCONFIG
++# Standalone configuration targets; host-tool definitions remain upstream.
+ Kconfig := $(KBUILD_KCONFIG)
+-else
+-Kconfig := Kconfig
+-endif
+-
+-ifndef KBUILD_DEFCONFIG
+-KBUILD_DEFCONFIG := defconfig
+-endif
+-
+-ifeq ($(quiet),silent_)
+-silent := -s
+-endif
+-
+-export KCONFIG_DEFCONFIG_LIST :=
+-ifndef cross_compiling
+-kernel-release := $(shell uname -r)
+-KCONFIG_DEFCONFIG_LIST += \
+-	/lib/modules/$(kernel-release)/.config \
+-	/etc/kernel-config \
+-	/boot/config-$(kernel-release)
+-endif
+-KCONFIG_DEFCONFIG_LIST += arch/$(SRCARCH)/configs/$(KBUILD_DEFCONFIG)
+-
+-ifneq ($(findstring c, $(KBUILD_EXTRA_WARN)),)
+-export KCONFIG_WARN_UNKNOWN_SYMBOLS=1
+-endif
+-
+-ifneq ($(findstring e, $(KBUILD_EXTRA_WARN)),)
+-export KCONFIG_WERROR=1
+-endif
+-
+-# We need this, in case the user has it in its environment
++silent := $(if $(filter silent_,$(quiet)),-s)
+ unexport CONFIG_
+-
+-config-prog	:= conf
+-menuconfig-prog	:= mconf
+-nconfig-prog	:= nconf
+-gconfig-prog	:= gconf
+-xconfig-prog	:= qconf
++config-prog := conf
++menuconfig-prog := mconf
++nconfig-prog := nconf
++xconfig-prog := qconf
++gconfig-prog := gconf
+ 
+ define config_rule
+ PHONY += $(1)
+ $(1): $(obj)/$($(1)-prog)
+ 	$(Q)$$< $(silent) $(Kconfig)
++endef
++$(foreach c,config menuconfig nconfig xconfig gconfig,$(eval $(call config_rule,$(c))))
+ 
+-PHONY += build_$(1)
+-build_$(1): $(obj)/$($(1)-prog)
+-endef
+-
+-$(foreach c, config menuconfig nconfig gconfig xconfig, $(eval $(call config_rule,$(c))))
+-
+-PHONY += localmodconfig localyesconfig
+-localyesconfig localmodconfig: $(obj)/conf
+-	$(Q)$(PERL) $(src)/streamline_config.pl --$@ $(srctree) $(Kconfig) > .tmp.config
+-	$(Q)if [ -f .config ]; then 				\
+-		cmp -s .tmp.config .config ||			\
+-		(mv -f .config .config.old.1;			\
+-		 mv -f .tmp.config .config;			\
+-		 $< $(silent) --oldconfig $(Kconfig);		\
+-		 mv -f .config.old.1 .config.old)		\
+-	else							\
+-		mv -f .tmp.config .config;			\
+-		$< $(silent) --oldconfig $(Kconfig);		\
+-	fi
+-	$(Q)rm -f .tmp.config
+-
+-# These targets map 1:1 to the commandline options of 'conf'
+-#
+-# Note:
+-#  syncconfig has become an internal implementation detail and is now
+-#  deprecated for external use
+-simple-targets := oldconfig allnoconfig allyesconfig allmodconfig \
+-	alldefconfig randconfig listnewconfig olddefconfig syncconfig \
+-	helpnewconfig yes2modconfig mod2yesconfig mod2noconfig
+-
+-PHONY += $(simple-targets)
+-
++simple-targets := oldconfig olddefconfig oldaskconfig alldefconfig allnoconfig \
++	allyesconfig allmodconfig randconfig listnewconfig helpnewconfig syncconfig
++PHONY += $(simple-targets) defconfig savedefconfig
+ $(simple-targets): $(obj)/conf
+ 	$(Q)$< $(silent) --$@ $(Kconfig)
+-
+-PHONY += savedefconfig defconfig
+-
++defconfig: $(obj)/conf
++	$(Q)$< $(silent) --defconfig=$(srctree)/configs/$(KBUILD_DEFCONFIG) $(Kconfig)
++%_defconfig: $(obj)/conf
++	$(Q)$< $(silent) --defconfig=$(srctree)/configs/$@ $(Kconfig)
+ savedefconfig: $(obj)/conf
+-	$(Q)$< $(silent) --$@=defconfig $(Kconfig)
+-
+-defconfig: $(obj)/conf
+-ifneq ($(wildcard $(srctree)/arch/$(SRCARCH)/configs/$(KBUILD_DEFCONFIG)),)
+-	@$(kecho) "*** Default configuration is based on '$(KBUILD_DEFCONFIG)'"
+-	$(Q)$< $(silent) --defconfig=arch/$(SRCARCH)/configs/$(KBUILD_DEFCONFIG) $(Kconfig)
+-else
+-	@$(kecho) "*** Default configuration is based on target '$(KBUILD_DEFCONFIG)'"
+-	$(Q)$(MAKE) -f $(srctree)/Makefile $(KBUILD_DEFCONFIG)
+-endif
+-
+-%_defconfig: $(obj)/conf
+-	$(Q)$< $(silent) --defconfig=arch/$(SRCARCH)/configs/$@ $(Kconfig)
+-
+-configfiles = $(wildcard $(srctree)/kernel/configs/$(1) $(srctree)/arch/$(SRCARCH)/configs/$(1))
+-all-config-fragments = $(call configfiles,*.config)
+-config-fragments = $(call configfiles,$@)
+-
+-cmd_merge_fragments = $(srctree)/scripts/kconfig/merge_config.sh -m $(KCONFIG_CONFIG) $(config-fragments)
+-
+-%.config: $(obj)/conf
+-	$(if $(config-fragments),, $(error $@ fragment does not exists on this architecture))
+-	$(call cmd,merge_fragments)
+-	$(Q)$(MAKE) -f $(srctree)/Makefile olddefconfig
+-
+-PHONY += tinyconfig
+-tinyconfig:
+-	$(Q)KCONFIG_ALLCONFIG=kernel/configs/tiny-base.config $(MAKE) -f $(srctree)/Makefile allnoconfig
+-	$(Q)$(MAKE) -f $(srctree)/Makefile tiny.config
+-
+-# CHECK: -o cache_dir=<path> working?
+-PHONY += testconfig
+-testconfig: $(obj)/conf
+-	$(Q)$(PYTHON3) -B -m pytest $(src)/tests \
+-	-o cache_dir=$(abspath $(obj)/tests/.cache) \
+-	$(if $(findstring 1,$(KBUILD_VERBOSE)),--capture=no)
+-clean-files += tests/.cache
+-
+-# Help text used by make help
+-help:
+-	@echo  'Configuration targets:'
+-	@echo  '  config	  - Update current config utilising a line-oriented program'
+-	@echo  '  nconfig         - Update current config utilising a ncurses menu based program'
+-	@echo  '  menuconfig	  - Update current config utilising a menu based program'
+-	@echo  '  xconfig	  - Update current config utilising a Qt based front-end'
+-	@echo  '  gconfig	  - Update current config utilising a GTK+ based front-end'
+-	@echo  '  oldconfig	  - Update current config utilising a provided .config as base'
+-	@echo  '  localmodconfig  - Update current config disabling modules not loaded'
+-	@echo  '                    except those preserved by LMC_KEEP environment variable'
+-	@echo  '  localyesconfig  - Update current config converting local mods to core'
+-	@echo  '                    except those preserved by LMC_KEEP environment variable'
+-	@echo  '  defconfig	  - New config with default from ARCH supplied defconfig'
+-	@echo  '  savedefconfig   - Save current config as ./defconfig (minimal config)'
+-	@echo  '  allnoconfig	  - New config where all options are answered with no'
+-	@echo  '  allyesconfig	  - New config where all options are accepted with yes'
+-	@echo  '  allmodconfig	  - New config selecting modules when possible'
+-	@echo  '  alldefconfig    - New config with all symbols set to default'
+-	@echo  '  randconfig	  - New config with random answer to all options'
+-	@echo  '  yes2modconfig	  - Change answers from yes to mod if possible'
+-	@echo  '  mod2yesconfig	  - Change answers from mod to yes if possible'
+-	@echo  '  mod2noconfig	  - Change answers from mod to no if possible'
+-	@echo  '  listnewconfig   - List new options'
+-	@echo  '  helpnewconfig   - List new options and help text'
+-	@echo  '  olddefconfig	  - Same as oldconfig but sets new symbols to their'
+-	@echo  '                    default value without prompting'
+-	@echo  '  tinyconfig	  - Configure the tiniest possible kernel'
+-	@echo  '  testconfig	  - Run Kconfig unit tests (requires python3 and pytest)'
+-	@echo  ''
+-	@echo  'Configuration topic targets:'
+-	@$(foreach f, $(all-config-fragments), \
+-		if help=$$(grep -m1 '^# Help: ' $(f)); then \
+-			printf '  %-25s - %s\n' '$(notdir $(f))' "$${help#*: }"; \
+-		fi;)
++	$(Q)$< $(silent) --savedefconfig=defconfig $(Kconfig)
+ 
+ # ===========================================================================
+ # object files used by all kconfig flavours

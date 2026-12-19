@@ -14,5 +14,5 @@ libs-y		:= lib
 
 quiet_cmd_myapp = LD      $@
       cmd_myapp = $(CC) $(LDFLAGS) -o $@                          \
-      -Wl,--start-group $(myapp-libs) $(myapp-objs) -Wl,--end-group
+      -Wl,--start-group $(app-whole-start) $(myapp-objs) $(app-whole-end) $(myapp-libs) -Wl,--end-group
 
