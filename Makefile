@@ -258,13 +258,7 @@ NOSTDINC_FLAGS  =
 CFLAGS_KERNEL	=
 AFLAGS_KERNEL	=
 
-# Use MYAPPINCLUDE when you must reference the include/ directory.
-# Needed to be compatible with the O= option
-MYAPPINCLUDE    := \
-		$(if $(KBUILD_SRC), -I$(srctree)/include) \
-		-Iinclude -include include/generated/autoconf.h
-
-KBUILD_CPPFLAGS := -D__MYAPP__
+include $(srctree)/application.mk
 
 KBUILD_CFLAGS   := -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs \
 		   -fno-strict-aliasing -fno-common \
@@ -564,17 +558,12 @@ export KBUILD_IMAGE ?= myapp
 export	INSTALL_PATH ?= ./install
 
 
-objs-y		:= main
-libs-y		:= lib
 
 myapp-dirs	:= $(objs-y) $(libs-y)
 myapp-objs	:= $(patsubst %,%/built-in.o, $(objs-y))
 myapp-libs	:= $(patsubst %,%/lib.a, $(libs-y))
 myapp-all	:= $(myapp-objs) $(myapp-libs)
 
-quiet_cmd_myapp = LD      $@
-      cmd_myapp = $(CC) $(LDFLAGS) -o $@                          \
-      -Wl,--start-group $(myapp-libs) $(myapp-objs) -Wl,--end-group
 
 myapp: $(myapp-all) FORCE
 	+$(call if_changed,myapp)
