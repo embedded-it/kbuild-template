@@ -1,0 +1,28 @@
+name: Standalone build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        toolchain: [gcc, clang18]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3 git flex bison pkg-config libncurses-dev clang-18 lld-18 llvm-18
+      - name: Verify installed Kbuild checksums
+        run: python3 tools/kbuild_sync.py check
+      - name: Check temporary upstream synchronization
+        run: python3 tests/kbuild_sync_checks.py
+      - name: Exercise GCC
+        if: matrix.toolchain == 'gcc'
+        run: python3 tests/build_checks.py
+      - name: Exercise Clang and LLVM
+        if: matrix.toolchain == 'clang18'
+        run: python3 tests/build_checks.py LLVM=-18
+      - name: Compile menu frontends
+        run: make O="$RUNNER_TEMP/kbuild-menus" build_menuconfig build_nconfig

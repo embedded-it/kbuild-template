@@ -47,6 +47,9 @@
 #
 !.gitignore
 !.mailmap
+!.github/
+__pycache__/
+*.pyc
 
 #
 # Generated include files
