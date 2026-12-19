@@ -8,15 +8,15 @@ $(error GNU Make >= 4.0 is required)
 endif
 
 ifneq ($(origin O),undefined)
-KBUILD_OUTPUT := $(O)
+override KBUILD_OUTPUT := $(O)
 endif
 output := $(if $(KBUILD_OUTPUT),$(abspath $(KBUILD_OUTPUT)),$(CURDIR))
 ifneq ($(output),$(CURDIR))
-.PHONY: all $(MAKECMDGOALS) __output
-all $(MAKECMDGOALS): __output ;
+.PHONY: $(sort all $(MAKECMDGOALS)) __output
+$(sort all $(MAKECMDGOALS)): __output ;
 __output:
 	+@mkdir -p $(output)
-	+$(MAKE) -C $(output) -f $(abs_srctree)/Makefile $(MAKECMDGOALS)
+	+$(MAKE) -C $(output) -f $(abs_srctree)/Makefile O=$(output) $(MAKECMDGOALS)
 else
 
 srctree := $(abs_srctree)
@@ -33,8 +33,7 @@ export CONFIG_SHELL := /bin/sh
 export KCONFIG_CONFIG ?= .config
 export KBUILD_KCONFIG ?= Kconfig
 export KBUILD_DEFCONFIG ?= all_n_defconfig
-export HOSTCC = gcc
-export HOSTCXX = g++
+include $(srctree)/kbuild/toolchain.mk
 export HOSTPKG_CONFIG ?= pkg-config
 export KBUILD_HOSTCFLAGS = -Wall -O2 -std=gnu11 -I $(srctree)/scripts/include $(HOSTCFLAGS)
 export KBUILD_HOSTCXXFLAGS = -Wall -O2 $(HOSTCXXFLAGS)
@@ -92,24 +91,15 @@ $(KCONFIG_CONFIG):
 	+$(Q)$(MAKE) -f $(srctree)/Makefile syncconfig
 endif
 
-export CROSS_COMPILE ?= $(CONFIG_CROSS_COMPILE:"%"=%)
-export AS = $(CROSS_COMPILE)as
-export LD = $(CROSS_COMPILE)ld
-export CC = $(CROSS_COMPILE)gcc
-export CPP = $(CC) -E
-export AR = $(CROSS_COMPILE)ar
-export NM = $(CROSS_COMPILE)nm
-export STRIP = $(CROSS_COMPILE)strip
-export OBJCOPY = $(CROSS_COMPILE)objcopy
-export OBJDUMP = $(CROSS_COMPILE)objdump
-export READELF = $(CROSS_COMPILE)readelf
-
 include $(srctree)/application.mk
 export KBUILD_CPPFLAGS MYAPPINCLUDE
 export LINUXINCLUDE := $(MYAPPINCLUDE)
 export KBUILD_CFLAGS := -Wall -Wundef -Wstrict-prototypes -fno-common -std=c99
 export KBUILD_AFLAGS := -D__ASSEMBLY__
 KBUILD_CPPFLAGS += -D_POSIX_C_SOURCE=200809L $(KCPPFLAGS)
+ifneq ($(cc-is-clang),)
+include $(srctree)/scripts/Makefile.clang
+endif
 KBUILD_CFLAGS += $(if $(filter y,$(CONFIG_CC_OPTIMIZE_FOR_SIZE)),-Os,-O2)
 ifeq ($(CONFIG_DEBUG_INFO),y)
 KBUILD_CFLAGS += -g
@@ -125,6 +115,7 @@ KBUILD_CFLAGS += $(call cc-option,-femit-struct-debug-baseonly)
 endif
 KBUILD_CFLAGS += $(KCFLAGS)
 KBUILD_AFLAGS += $(KAFLAGS)
+KBUILD_CPPFLAGS += -include include/generated/compiler.h
 export KBUILD_LDFLAGS
 
 # An upstream built-in archive is thin and unindexed; retain all its members.
@@ -136,7 +127,12 @@ myapp-libs := $(addsuffix /lib.a,$(libs-y))
 myapp-all := $(myapp-objs) $(myapp-libs)
 
 all: myapp
-prepare: scripts_basic include/generated/autoconf.h include/generated/version.h
+prepare: scripts_basic include/generated/autoconf.h include/generated/version.h include/generated/compiler.h
+define filechk_compiler.h
+	printf '%s\n' '/* $(call escsq,$(CC_VERSION_TEXT)) */'
+endef
+include/generated/compiler.h: FORCE
+	$(call filechk,compiler.h)
 define filechk_version.h
 	echo '#define MYAPP_VERSION_CODE 65536'; \
 	echo '#define MYAPP_VERSION(a,b,c) (((a) << 16) + ((b) << 8) + (c))'

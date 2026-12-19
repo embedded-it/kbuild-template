@@ -2,7 +2,7 @@
   "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
   "revision": "b8aedefa151e1ed1e9bfae116f751307173fa179",
   "description": "7.4-rc7 development snapshot",
-  "patch_sha256": "8358d5ae3e8efed40e58baedba179b009b01884072af7e05cd8aae9b69b088ea",
+  "patch_sha256": "a0f5bb3e1f873c0f7863f1e21c14f03c44ceb6acc516e05e26b3d0ba7c5084e0",
   "files": {
     "COPYING": {
       "path": "kbuild/licenses/COPYING",
@@ -31,7 +31,7 @@
     "scripts/Makefile.clang": {
       "path": "scripts/Makefile.clang",
       "upstream_sha256": "c385b73ad4c36348bf4a7cd8ddc0f6afb88e4804579f8d5f3f18de0f1fa2c8d7",
-      "sha256": "c385b73ad4c36348bf4a7cd8ddc0f6afb88e4804579f8d5f3f18de0f1fa2c8d7",
+      "sha256": "646a6ea1792b3d43d19d0e5a6c8ca4cf7fedc170600101549a8caf98726be831",
       "executable": false
     },
     "scripts/Makefile.clean": {
@@ -127,7 +127,7 @@
     "scripts/kconfig/Makefile": {
       "path": "scripts/kconfig/Makefile",
       "upstream_sha256": "d43aaa5e76a1eb4fb186f6dc0f48920183893979d809d234330258eefcb6442c",
-      "sha256": "9bfdfce67b93b496d523b9b9377ada59ff8aa8e8ef54a0ed7ee76dbdf9814b4f",
+      "sha256": "de5ee17efc3025f74ec0dc91fb193c3bb09d40f5bf032dce4f78147de8232382",
       "executable": false
     },
     "scripts/kconfig/conf.c": {

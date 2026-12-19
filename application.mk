@@ -13,6 +13,6 @@ libs-y		:= lib
 
 
 quiet_cmd_myapp = LD      $@
-      cmd_myapp = $(CC) $(LDFLAGS) -o $@                          \
-      -Wl,--start-group $(app-whole-start) $(myapp-objs) $(app-whole-end) $(myapp-libs) -Wl,--end-group
+      cmd_myapp = $(CC) $(LINKER_FLAGS) $(LDFLAGS) -o $@                          \
+      -Wl,--start-group $(app-whole-start) $(myapp-objs) $(app-whole-end) $(myapp-libs) -Wl,--end-group $(LDLIBS)
 

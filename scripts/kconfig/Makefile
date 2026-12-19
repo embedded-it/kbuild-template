@@ -10,7 +10,8 @@ xconfig-prog := qconf
 gconfig-prog := gconf
 
 define config_rule
-PHONY += $(1)
+PHONY += $(1) build_$(1)
+build_$(1): $(obj)/$($(1)-prog)
 $(1): $(obj)/$($(1)-prog)
 	$(Q)$$< $(silent) $(Kconfig)
 endef

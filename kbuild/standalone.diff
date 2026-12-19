@@ -2,15 +2,15 @@
 +++ b/scripts/Makefile.lib
 @@ -168,7 +168,6 @@
  			$(KBUILD_AFLAGS_KERNEL) $(AFLAGS_KERNEL) $(modfile_flags))
- 
+
  c_flags        = -Wp,-MMD,$(depfile) $(NOSTDINC_FLAGS) $(LINUXINCLUDE)     \
 -		 -include $(srctree)/include/linux/compiler_types.h       \
  		 $(_c_flags) $(modkern_cflags)                           \
  		 $(basename_flags) $(modname_flags)
- 
+
 --- a/scripts/kconfig/Makefile
 +++ b/scripts/kconfig/Makefile
-@@ -1,165 +1,32 @@
+@@ -1,165 +1,33 @@
  # SPDX-License-Identifier: GPL-2.0
 -# ===========================================================================
 -# Kernel configuration targets
@@ -63,14 +63,16 @@
 +nconfig-prog := nconf
 +xconfig-prog := qconf
 +gconfig-prog := gconf
- 
+
  define config_rule
- PHONY += $(1)
+-PHONY += $(1)
++PHONY += $(1) build_$(1)
++build_$(1): $(obj)/$($(1)-prog)
  $(1): $(obj)/$($(1)-prog)
  	$(Q)$$< $(silent) $(Kconfig)
 +endef
 +$(foreach c,config menuconfig nconfig xconfig gconfig,$(eval $(call config_rule,$(c))))
- 
+
 -PHONY += build_$(1)
 -build_$(1): $(obj)/$($(1)-prog)
 -endef
@@ -190,6 +192,46 @@
 -			printf '  %-25s - %s\n' '$(notdir $(f))' "$${help#*: }"; \
 -		fi;)
 +	$(Q)$< $(silent) --savedefconfig=defconfig $(Kconfig)
- 
+
  # ===========================================================================
  # object files used by all kconfig flavours
+--- a/scripts/Makefile.clang
++++ b/scripts/Makefile.clang
+@@ -1,32 +1,14 @@
+-# Individual arch/{arch}/Makefiles should use -EL/-EB to set intended
+-# endianness and -m32/-m64 to set word size based on Kconfigs instead of
+-# relying on the target triple.
+-CLANG_TARGET_FLAGS_arm		:= arm-linux-gnueabi
+-CLANG_TARGET_FLAGS_arm64	:= aarch64-linux-gnu
+-CLANG_TARGET_FLAGS_hexagon	:= hexagon-linux-musl
+-CLANG_TARGET_FLAGS_loongarch	:= loongarch64-linux-gnusf
+-CLANG_TARGET_FLAGS_m68k		:= m68k-linux-gnu
+-CLANG_TARGET_FLAGS_mips		:= mipsel-linux-gnu
+-CLANG_TARGET_FLAGS_powerpc	:= powerpc64le-linux-gnu
+-CLANG_TARGET_FLAGS_riscv	:= riscv64-linux-gnu
+-CLANG_TARGET_FLAGS_s390		:= s390x-linux-gnu
+-CLANG_TARGET_FLAGS_sparc	:= sparc64-linux-gnu
+-CLANG_TARGET_FLAGS_x86		:= x86_64-linux-gnu
+-# This is only for i386 UM builds, which need the 32-bit target not -m32
+-CLANG_TARGET_FLAGS_i386		:= i386-linux-gnu
+-CLANG_TARGET_FLAGS_um		:= $(CLANG_TARGET_FLAGS_$(SUBARCH))
+-CLANG_TARGET_FLAGS		:= $(CLANG_TARGET_FLAGS_$(SRCARCH))
+-
+-ifeq ($(CLANG_TARGET_FLAGS),)
+-$(error add '--target=' option to scripts/Makefile.clang)
+-else
+-CLANG_FLAGS	+= --target=$(CLANG_TARGET_FLAGS)
++# Standalone builds use the native target unless CLANG_TARGET is explicit.
++ifneq ($(CLANG_TARGET),)
++CLANG_FLAGS += --target=$(CLANG_TARGET)
+ endif
+
+ ifeq ($(LLVM_IAS),0)
+ CLANG_FLAGS	+= -fno-integrated-as
++ifneq ($(CROSS_COMPILE),)
+ GCC_TOOLCHAIN_DIR := $(dir $(shell which $(CROSS_COMPILE)elfedit))
+ CLANG_FLAGS	+= --prefix=$(GCC_TOOLCHAIN_DIR)$(notdir $(CROSS_COMPILE))
++endif
+ else
+ CLANG_FLAGS	+= -fintegrated-as
+ endif
